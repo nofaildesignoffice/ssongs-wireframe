@@ -12,7 +12,7 @@
   --accent:#0E5C57;--accent-soft:#E2EFED;
   --d1:#0E5C57;--d2:#1F7A73;--d3:#8A6D2F;--own:#B5471E;
   --opt:#E6F0EA;--opt-i:#1E6B44;--cat:#E7EEF7;--cat-i:#1F4E8C;
-  --syn:#FBF0DC;--syn-i:#8A6115;--none:#FBE4DE;--none-i:#9B2F13;--etc:#EEF0EF;--etc-i:#5B6866}
+  --syn:#FBF0DC;--syn-i:#8A6115;--none:#FBE4DE;--none-i:#9B2F13;--etc:#EEF0EF;--etc-i:#5B6866;--prc:#E4F1F5;--prc-i:#13657A;--new:#EFE6F7;--new-i:#5B2D8A}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);
   font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;
@@ -43,6 +43,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;
 .sw.syn{background:var(--syn);border:1px solid var(--syn-i)}
 .sw.none{background:var(--none);border:1px solid var(--none-i)}
 .sw.etc{background:var(--etc);border:1px solid var(--etc-i)}
+.sw.prc{background:var(--prc);border:1px solid var(--prc-i)}
+.sw.new{background:var(--new);border:1px solid var(--new-i)}
 input[type=search]{flex:1 1 180px;min-width:150px;font-family:inherit;font-size:13px;padding:7px 11px;
   border:1px solid var(--line);border-radius:8px;background:#FAFBFB;color:inherit}
 input[type=search]:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
@@ -83,6 +85,8 @@ input[type=search]:focus{outline:2px solid var(--accent-soft);border-color:var(-
 .v.syn{background:var(--syn);color:var(--syn-i);border:1px solid #EFDCB4}
 .v.none{background:var(--none);color:var(--none-i);border:1px solid #F2C9BD}
 .v.etc{background:var(--etc);color:var(--etc-i);border:1px solid #DFE3E2}
+.v.prc{background:var(--prc);color:var(--prc-i);border:1px solid #C6E2EA}
+.v.new{background:var(--new);color:var(--new-i);border:1px solid #DCCBEE}
 .v.hit{outline:2px solid var(--accent);outline-offset:1px}
 .empty{font-size:12px;color:var(--muted);font-style:italic;padding-top:3px}
 .hidden{display:none !important}
@@ -105,37 +109,41 @@ tr:last-child td{border-bottom:0}
 <body>
 <div class="wrap">
 <h1>쏭스 분류 트리 — depth 1 · 2 · 3 · 4</h1>
-<p class="sub">카페24 상품분류 4단 확정안 · 출처 <b>_docs\분류트리-설계.csv</b> · 2026-11-17</p>
+<p class="sub">카페24 상품분류 4단 확정안 · 출처 <b>_docs\분류트리-설계.csv</b> · v16 client 와이어프레임 실측 반영 · 2026-12-03</p>
 <div class="stats">
 <div class="stat"><div class="n">9</div><div class="l">depth1 대분류</div></div>
-<div class="stat"><div class="n">13</div><div class="l">depth2 옵션 항목</div></div>
-<div class="stat"><div class="n">30</div><div class="l">depth3 세부 항목</div></div>
-<div class="stat"><div class="n">175</div><div class="l">depth4 필터 값</div></div>
-<div class="stat"><div class="n">227</div><div class="l">분류 총 개수</div></div>
+<div class="stat"><div class="n">16</div><div class="l">depth2 옵션 항목</div></div>
+<div class="stat"><div class="n">38</div><div class="l">depth3 세부 항목</div></div>
+<div class="stat"><div class="n">198</div><div class="l">depth4 필터 값</div></div>
+<div class="stat"><div class="n">261</div><div class="l">분류 총 개수</div></div>
 </div>
 <div class="bar">
 <input type="search" id="q" placeholder="값 검색 — 아이폰, S24, 맥세이프 …" autocomplete="off">
 <button class="btn" id="exp">전체 펼치기</button><button class="btn" id="col">전체 접기</button>
 <span class="sep"></span>
-<button class="lg" data-src="opt"><span class="sw opt"></span>상품 옵션에서 추출 <b>70</b></button>
-<button class="lg" data-src="cat"><span class="sw cat"></span>현 운영 분류에서 추출 <b>24</b></button>
-<button class="lg" data-src="syn"><span class="sw syn"></span>동의어 매핑 승인 필요 <b>45</b></button>
-<button class="lg" data-src="none"><span class="sw none"></span>근거 없음 — 갑 확정 필요 <b>34</b></button>
+<button class="lg" data-src="opt"><span class="sw opt"></span>상품 옵션에서 추출 <b>71</b></button>
+<button class="lg" data-src="cat"><span class="sw cat"></span>현 운영 분류에서 추출 <b>27</b></button>
+<button class="lg" data-src="syn"><span class="sw syn"></span>동의어 매핑 승인 필요 <b>47</b></button>
+<button class="lg" data-src="none"><span class="sw none"></span>근거 없음 — 갑 확정 필요 <b>36</b></button>
+<button class="lg" data-src="prc"><span class="sw prc"></span>상품 가격에서 계산 <b>12</b></button>
+<button class="lg" data-src="new"><span class="sw new"></span>v16 에서 추가 — 확인 필요 <b>3</b></button>
 <button class="lg" data-src="etc"><span class="sw etc"></span>기타 <b>2</b></button>
 </div>
 <section class="cat1 open">
-<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">케이스</span><span class="ct">뼈대 11 · 값 85</span></button>
+<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">케이스</span><span class="ct">뼈대 12 · 값 90</span></button>
 <div class="body1">
 <div class="n2"><div class="r2"><span class="dp">D2</span><span class="nm">기종</span><span class="fx">고정</span></div>
-<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">기기</span><span class="cn">값 6개</span></div><div class="vals">
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">기기</span><span class="cn">값 7개</span></div><div class="vals">
 <span class="v cat" data-src="cat" title="분류 · 기종  ·  축 fam">아이폰</span>
+<span class="v new" data-src="new" title="확인 필요 · v16 추가  ·  축 fam">아이폰 듀오</span>
 <span class="v cat" data-src="cat" title="분류 · 기종  ·  축 fam">갤럭시 S</span>
 <span class="v cat" data-src="cat" title="분류 · 기종  ·  축 fam">갤럭시 노트</span>
 <span class="v cat" data-src="cat" title="분류 · 기종  ·  축 fam">갤럭시 A</span>
 <span class="v cat" data-src="cat" title="분류 · 기종  ·  축 fam">Z플립</span>
 <span class="v cat" data-src="cat" title="분류 · 기종  ·  축 fam">Z폴드</span>
 </div></div>
-<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">세대</span><span class="cn">값 43개</span></div><div class="vals">
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">세대</span><span class="cn">값 45개</span></div><div class="vals">
+<span class="v new" data-src="new" title="확인 필요 · v16 추가  ·  축 gen">18</span>
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 gen">17</span>
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 gen">16</span>
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 gen">15</span>
@@ -146,6 +154,7 @@ tr:last-child td{border-bottom:0}
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 gen">X · XR · XS</span>
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 gen">SE · 7 · 8</span>
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 gen">6 · 6S</span>
+<span class="v new" data-src="new" title="확인 필요 · v16 추가  ·  축 gen">1세대</span>
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 gen">S26</span>
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 gen">S25</span>
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 gen">S24</span>
@@ -181,10 +190,10 @@ tr:last-child td{border-bottom:0}
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 gen">폴드 6</span>
 </div></div>
 <div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">모델</span><span class="cn">값 18개</span></div><div class="vals">
-<span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 model">기본</span>
-<span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 model">Air</span>
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 model">Pro</span>
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 model">Pro Max</span>
+<span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 model">기본</span>
+<span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 model">Air</span>
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 model">Plus</span>
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 model">16e</span>
 <span class="v opt" data-src="opt" title="상품 옵션 · 기종  ·  축 model">mini</span>
@@ -203,10 +212,10 @@ tr:last-child td{border-bottom:0}
 </div>
 <div class="n2"><div class="r2"><span class="dp">D2</span><span class="nm">종류</span><span class="fx">고정</span></div>
 <div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">타입</span><span class="cn">값 2개</span></div><div class="vals">
-<span class="v etc" data-src="etc" title="  ·  축 type">맥세이프</span>
-<span class="v etc" data-src="etc" title="  ·  축 type">일반</span>
+<span class="v etc" data-src="etc" title="값 출처 미정  ·  축 type">맥세이프</span>
+<span class="v etc" data-src="etc" title="값 출처 미정  ·  축 type">일반</span>
 </div></div>
-<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">종류</span><span class="cn">값 11개</span></div><div class="vals">
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">맥세이프 종류</span><span class="cn">값 9개</span></div><div class="vals">
 <span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 kind">에폭시케이스</span>
 <span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 kind">도어 (카드2장)</span>
 <span class="v opt" data-src="opt" title="상품 옵션  ·  축 kind">포켓 (카드1장)</span>
@@ -216,8 +225,12 @@ tr:last-child td{border-bottom:0}
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 kind">아이언 (카드2장)</span>
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 kind">아이언케이스</span>
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 kind">도어 360 링</span>
+</div></div>
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">일반 종류</span><span class="cn">값 4개</span></div><div class="vals">
 <span class="v opt" data-src="opt" title="상품 옵션  ·  축 kind">에어범퍼</span>
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 kind">에어쿠션</span>
+<span class="v opt" data-src="opt" title="상품 옵션  ·  축 kind">블랙범퍼</span>
+<span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 kind">도어 (카드2장)</span>
 </div></div>
 <div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">바디</span><span class="cn">값 2개</span></div><div class="vals">
 <span class="v opt" data-src="opt" title="상품 옵션  ·  축 body">블랙</span>
@@ -233,7 +246,7 @@ tr:last-child td{border-bottom:0}
 </div>
 </div></section>
 <section class="cat1 open">
-<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">카드지갑</span><span class="ct">뼈대 8 · 값 27</span></button>
+<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">카드지갑</span><span class="ct">뼈대 10 · 값 31</span></button>
 <div class="body1">
 <div class="n2"><div class="r2"><span class="dp">D2</span><span class="nm">종류</span><span class="fx">고정</span></div>
 <div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">종류</span><span class="cn">값 3개</span></div><div class="vals">
@@ -241,7 +254,7 @@ tr:last-child td{border-bottom:0}
 <span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 ckind">2카드슬롯</span>
 <span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 ckind">접착형</span>
 </div></div>
-<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">형태</span><span class="cn">값 15개</span></div><div class="vals">
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">3카드팩 형태</span><span class="cn">값 10개</span></div><div class="vals">
 <span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 shape">기본</span>
 <span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 shape">기본 + 톡</span>
 <span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 shape">기본 + 스탠드</span>
@@ -252,11 +265,19 @@ tr:last-child td{border-bottom:0}
 <span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 shape">투명 에폭시 + 아크릴 톡</span>
 <span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 shape">투명 미러</span>
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 shape">블랙 가죽</span>
+</div></div>
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">2카드슬롯 형태</span><span class="cn">값 6개</span></div><div class="vals">
 <span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 shape">투명</span>
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 shape">투명 + 아크릴 톡</span>
+<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 shape">투명 미러</span>
+<span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 shape">투명 에폭시</span>
+<span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 shape">기본</span>
+<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 shape">기본 + 톡</span>
+</div></div>
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">접착형 형태</span><span class="cn">값 3개</span></div><div class="vals">
 <span class="v opt" data-src="opt" title="상품 옵션  ·  축 shape">케이스 일체형</span>
-<span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 shape">2카드슬롯</span>
-<span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 shape">3카드팩</span>
+<span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 ckind">2카드슬롯</span>
+<span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 ckind">3카드팩</span>
 </div></div>
 </div>
 <div class="n2"><div class="r2"><span class="dp">D2</span><span class="nm">디자인</span><span class="fx">고정</span></div>
@@ -266,19 +287,19 @@ tr:last-child td{border-bottom:0}
 <span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 cdes_base">캐릭터</span>
 </div></div>
 <div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">에폭시 디자인</span><span class="cn">값 3개</span></div><div class="vals">
-<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 cdes_epoxy">베이직 컬러</span>
-<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 cdes_epoxy">패턴·그래픽</span>
-<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 cdes_epoxy">캐릭터</span>
+<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 cdes_base">베이직 컬러</span>
+<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 cdes_base">패턴·그래픽</span>
+<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 cdes_base">캐릭터</span>
 </div></div>
 <div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">미러 디자인</span><span class="cn">값 3개</span></div><div class="vals">
-<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 cdes_mirror">베이직 컬러</span>
-<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 cdes_mirror">패턴·그래픽</span>
-<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 cdes_mirror">캐릭터</span>
+<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 cdes_base">베이직 컬러</span>
+<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 cdes_base">패턴·그래픽</span>
+<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 cdes_base">캐릭터</span>
 </div></div>
 </div>
 </div></section>
 <section class="cat1 open">
-<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">체인지톡</span><span class="ct">뼈대 11 · 값 24</span></button>
+<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">체인지톡</span><span class="ct">뼈대 12 · 값 26</span></button>
 <div class="body1">
 <div class="n2"><div class="r2"><span class="dp">D2</span><span class="nm">종류</span><span class="fx">고정</span></div>
 <div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">타입</span><span class="cn">값 2개</span></div><div class="vals">
@@ -289,12 +310,16 @@ tr:last-child td{border-bottom:0}
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 gen">체인지톡 1세대</span>
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 gen">2세대 (상판 교체)</span>
 </div></div>
-<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">형태</span><span class="cn">값 5개</span></div><div class="vals">
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">1세대 형태</span><span class="cn">값 5개</span></div><div class="vals">
 <span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 shape">아크릴톡</span>
 <span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 shape">에폭시톡</span>
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 shape">폴드톡</span>
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 shape">구슬톡</span>
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 shape">미러톡</span>
+</div></div>
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">2세대 형태</span><span class="cn">값 2개</span></div><div class="vals">
+<span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 shape">아크릴톡</span>
+<span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 shape">폴드톡</span>
 </div></div>
 </div>
 <div class="n2"><div class="r2"><span class="dp">D2</span><span class="nm">디자인</span><span class="fx">고정</span></div>
@@ -348,21 +373,21 @@ tr:last-child td{border-bottom:0}
 <span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 ring_d">캐릭터</span>
 </div></div>
 <div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">탑데코 디자인</span><span class="cn">값 3개</span></div><div class="vals">
-<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 top_d">베이직 컬러</span>
-<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 top_d">패턴·그래픽</span>
-<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 top_d">캐릭터</span>
+<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 ring_d">베이직 컬러</span>
+<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 ring_d">패턴·그래픽</span>
+<span class="v syn" data-src="syn" title="분류 · 동의어 매핑 승인 필요  ·  축 ring_d">캐릭터</span>
 </div></div>
 </div>
 </div></section>
 <section class="cat1 open">
-<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">이어폰케이스</span><span class="ct">뼈대 7 · 값 22</span></button>
+<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">이어폰케이스</span><span class="ct">뼈대 8 · 값 22</span></button>
 <div class="body1">
 <div class="n2"><div class="r2"><span class="dp">D2</span><span class="nm">종류</span><span class="fx">고정</span></div>
 <div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">기기</span><span class="cn">값 2개</span></div><div class="vals">
 <span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 edev">에어팟</span>
 <span class="v cat" data-src="cat" title="분류 · 제품 종류  ·  축 edev">버즈</span>
 </div></div>
-<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">세대</span><span class="cn">값 14개</span></div><div class="vals">
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">에어팟 세대</span><span class="cn">값 8개</span></div><div class="vals">
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 egen">에어팟 5</span>
 <span class="v opt" data-src="opt" title="상품 옵션  ·  축 egen">에어팟 4</span>
 <span class="v opt" data-src="opt" title="상품 옵션  ·  축 egen">에어팟 3</span>
@@ -371,6 +396,8 @@ tr:last-child td{border-bottom:0}
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 egen">에어팟 Pro 3</span>
 <span class="v opt" data-src="opt" title="상품 옵션  ·  축 egen">에어팟 Pro 2</span>
 <span class="v opt" data-src="opt" title="상품 옵션  ·  축 egen">에어팟 Pro 1</span>
+</div></div>
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">버즈 세대</span><span class="cn">값 6개</span></div><div class="vals">
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 egen">버즈 4</span>
 <span class="v none" data-src="none" title="갑 확정 필요 · 데이터 없음  ·  축 egen">버즈 4 Pro</span>
 <span class="v opt" data-src="opt" title="상품 옵션  ·  축 egen">버즈 3</span>
@@ -409,32 +436,62 @@ tr:last-child td{border-bottom:0}
 </div>
 </div></section>
 <section class="cat1 open">
-<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">스트랩</span><span class="ct">뼈대 1 · 값 0</span></button>
+<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">스트랩</span><span class="ct">뼈대 3 · 값 4</span></button>
 <div class="body1">
-<div class="n2"><div class="empty">하위 분류 없음 — 옵션 축이 없어 depth1 단독으로 둔다</div></div>
+<div class="n2"><div class="r2"><span class="dp">D2</span><span class="nm">가격</span><span class="fx">고정</span></div>
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">가격</span><span class="cn">값 4개</span></div><div class="vals">
+<span class="v prc" data-src="prc" title="상품 가격 (계산)  ·  축 price">~1.5만</span>
+<span class="v prc" data-src="prc" title="상품 가격 (계산)  ·  축 price">1.5~2만</span>
+<span class="v prc" data-src="prc" title="상품 가격 (계산)  ·  축 price">2~2.5만</span>
+<span class="v prc" data-src="prc" title="상품 가격 (계산)  ·  축 price">2.5만~</span>
+</div></div>
+</div>
 </div></section>
 <section class="cat1 open">
-<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">강화유리</span><span class="ct">뼈대 1 · 값 0</span></button>
+<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">강화유리</span><span class="ct">뼈대 3 · 값 4</span></button>
 <div class="body1">
-<div class="n2"><div class="empty">하위 분류 없음 — 옵션 축이 없어 depth1 단독으로 둔다</div></div>
+<div class="n2"><div class="r2"><span class="dp">D2</span><span class="nm">가격</span><span class="fx">고정</span></div>
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">가격</span><span class="cn">값 4개</span></div><div class="vals">
+<span class="v prc" data-src="prc" title="상품 가격 (계산)  ·  축 price">~1.5만</span>
+<span class="v prc" data-src="prc" title="상품 가격 (계산)  ·  축 price">1.5~2만</span>
+<span class="v prc" data-src="prc" title="상품 가격 (계산)  ·  축 price">2~2.5만</span>
+<span class="v prc" data-src="prc" title="상품 가격 (계산)  ·  축 price">2.5만~</span>
+</div></div>
+</div>
 </div></section>
 <section class="cat1 open">
-<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">차량 거치대</span><span class="ct">뼈대 1 · 값 0</span></button>
+<button class="h1r"><span class="tw">▶</span><span class="dp">D1</span><span class="nm">차량 거치대</span><span class="ct">뼈대 3 · 값 4</span></button>
 <div class="body1">
-<div class="n2"><div class="empty">하위 분류 없음 — 옵션 축이 없어 depth1 단독으로 둔다</div></div>
+<div class="n2"><div class="r2"><span class="dp">D2</span><span class="nm">가격</span><span class="fx">고정</span></div>
+<div class="n3"><div class="l3"><span class="dp">D3</span><span class="nm">가격</span><span class="cn">값 4개</span></div><div class="vals">
+<span class="v prc" data-src="prc" title="상품 가격 (계산)  ·  축 price">~1.5만</span>
+<span class="v prc" data-src="prc" title="상품 가격 (계산)  ·  축 price">1.5~2만</span>
+<span class="v prc" data-src="prc" title="상품 가격 (계산)  ·  축 price">2~2.5만</span>
+<span class="v prc" data-src="prc" title="상품 가격 (계산)  ·  축 price">2.5만~</span>
+</div></div>
+</div>
 </div></section>
 <table><thead><tr><th>대분류</th><th class="num">뼈대 (D1·2·3)</th><th class="num">depth4 값</th><th class="num">근거 없음</th></tr></thead><tbody>
-<tr><td>케이스</td><td class="num">11</td><td class="num">85</td><td class="num">12</td></tr>
-<tr><td>카드지갑</td><td class="num">8</td><td class="num">27</td><td class="num">4</td></tr>
-<tr><td>체인지톡</td><td class="num">11</td><td class="num">24</td><td class="num">5</td></tr>
+<tr><td>케이스</td><td class="num">12</td><td class="num">90</td><td class="num">12</td></tr>
+<tr><td>카드지갑</td><td class="num">10</td><td class="num">31</td><td class="num">5</td></tr>
+<tr><td>체인지톡</td><td class="num">12</td><td class="num">26</td><td class="num">6</td></tr>
 <tr><td>360 링홀더</td><td class="num">7</td><td class="num">13</td><td class="num">6</td></tr>
-<tr><td>이어폰케이스</td><td class="num">7</td><td class="num">22</td><td class="num">6</td></tr>
+<tr><td>이어폰케이스</td><td class="num">8</td><td class="num">22</td><td class="num">6</td></tr>
 <tr><td>키링</td><td class="num">5</td><td class="num">4</td><td class="num">1</td></tr>
-<tr><td>스트랩</td><td class="num">1</td><td class="num">0</td><td class="num">—</td></tr>
-<tr><td>강화유리</td><td class="num">1</td><td class="num">0</td><td class="num">—</td></tr>
-<tr><td>차량 거치대</td><td class="num">1</td><td class="num">0</td><td class="num">—</td></tr>
-<tr><td><b>합계</b></td><td class="num"><b>52</b></td><td class="num"><b>175</b></td><td class="num"><b>34</b></td></tr>
+<tr><td>스트랩</td><td class="num">3</td><td class="num">4</td><td class="num">—</td></tr>
+<tr><td>강화유리</td><td class="num">3</td><td class="num">4</td><td class="num">—</td></tr>
+<tr><td>차량 거치대</td><td class="num">3</td><td class="num">4</td><td class="num">—</td></tr>
+<tr><td><b>합계</b></td><td class="num"><b>63</b></td><td class="num"><b>198</b></td><td class="num"><b>36</b></td></tr>
 </tbody></table>
+<div class="note" style="border-left-color:var(--new-i)">
+<b>2026-12-03 — v16 client 와이어프레임을 실측해 반영했다</b>
+<ul>
+<li><b>새 depth4 15개</b> — 케이스 「아이폰 듀오」(기기) · 「18」 「1세대」(세대), 스트랩 · 강화유리 · 차량 거치대의 가격 4칸.</li>
+<li><b>depth3 재묶음 (값 유실 0)</b> — 케이스 「종류」 → 「맥세이프 종류」 + 「일반 종류」, 카드지갑 「형태」 → 「3카드팩 형태」 + 「2카드슬롯 형태」 + 「접착형 형태」, 체인지톡 「형태」 → 「1세대 형태」 + 「2세대 형태」, 이어폰케이스 「세대」 → 「에어팟 세대」 + 「버즈 세대」. 종속 관계를 깊이로 넣지 않고 형제로 나란히 둔다는 원칙 그대로다.</li>
+<li><b>새 depth2 「가격」</b> — 스트랩 · 강화유리 · 차량 거치대. 축은 4칸이고 v16 은 상품이 있는 칸만 그린다 (강화유리 · 차량 거치대는 현재 1칸만 보인다).</li>
+<li><b>세대 · 모델은 종속 축이다</b> — v16 이 <code>data-fam</code> · <code>data-gen</code> 으로 기기 → 세대 → 모델 순으로 좁힌다. 트리 깊이가 아니라 화면단 조건 표시로 처리한다.</li>
+<li>★ <b>확인 필요 — v16 안에서 이름이 어긋난다.</b> 공통 기종 패널은 「에어팟 1 · 2」 「에어팟 Pro」 를 쓰고, 이어폰케이스 화면은 「에어팟 1」 「에어팟 Pro 1」 「에어팟 5」 를 쓴다. 버즈도 공통 패널에는 「버즈 4」 「버즈 4 Pro」 가 없다. 통합 화면(#/device · #/setsale · #/search)은 기기 9개라 공통 패널을 실제로 쓰므로 둘 중 하나로 맞춰야 한다. 이 트리는 <b>이어폰케이스 화면</b>을 따랐다 (기존 CSV 와 일치하는 쪽).</li>
+</ul></div>
 <div class="note">
 <b>읽는 법</b>
 <ul>
